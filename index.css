@@ -1,0 +1,268 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #A81817;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  min-width: 320px;
+}
+
+body {
+  background: #f7f3ee;
+  color: #1d1d1d;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.site-header {
+  background-color: rgb(255 255 255 / 95%);
+}
+
+.site-mobile-nav {
+  background-color: #fff;
+}
+
+html.dark-mode {
+  color-scheme: dark;
+}
+
+html.dark-mode body {
+  background: #171412;
+  color: #f5eee7;
+}
+
+html.dark-mode .auth-page {
+  background-color: #171412;
+}
+
+html.dark-mode .auth-form {
+  background-color: #1d1d1d;
+  color: #fff8f1;
+}
+
+html.dark-mode .auth-form .text-slate-900 {
+  color: #fff8f1;
+}
+
+html.dark-mode .auth-form .text-slate-700,
+html.dark-mode .auth-form .text-slate-500 {
+  color: #d8cbc0;
+}
+
+html.dark-mode .site-header {
+  background-color: rgb(29 25 22 / 95%);
+  border-color: #40352d;
+}
+
+html.dark-mode .site-mobile-nav {
+  background-color: #241f1b;
+  border-color: #40352d;
+}
+
+html.dark-mode .bg-stone-50 {
+  background-color: #171412;
+}
+
+html.dark-mode .bg-white {
+  background-color: #241f1b;
+}
+
+html.dark-mode .pizza-card {
+  border-color: #f5eee7;
+}
+
+html.dark-mode .bg-slate-50 {
+  background-color: #2b2520;
+}
+
+html.dark-mode .text-slate-900 {
+  color: #fff8f1;
+}
+
+html.dark-mode .text-slate-800,
+html.dark-mode .text-slate-700 {
+  color: #eadfd5;
+}
+
+html.dark-mode .text-slate-600,
+html.dark-mode .text-slate-500 {
+  color: #c1b3a8;
+}
+
+html.dark-mode .text-slate-400 {
+  color: #a99a8e;
+}
+
+html.dark-mode .text-slate-800:hover,
+html.dark-mode .text-slate-700:hover {
+  color: #f0b3a8;
+}
+
+html.dark-mode .border-slate-300,
+html.dark-mode .border-slate-200,
+html.dark-mode .border-slate-100 {
+  border-color: #4a3e35;
+}
+
+html.dark-mode input,
+html.dark-mode textarea,
+html.dark-mode select {
+  background-color: #1d1916;
+  border-color: #594a3e;
+  color: #fff8f1;
+}
+
+html.dark-mode input::placeholder,
+html.dark-mode textarea::placeholder {
+  color: #9f9084;
+}
+
+html.dark-mode .divide-slate-100 > :not(:last-child) {
+  border-color: #4a3e35;
+}
+
+html.dark-mode .shadow-sm,
+html.dark-mode .shadow-xl {
+  box-shadow: 0 8px 30px rgb(0 0 0 / 25%);
+}
+
+html.dark-mode .admin-shell {
+  color-scheme: light;
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+html.dark-mode .admin-shell .bg-white {
+  background-color: #fff;
+}
+
+html.dark-mode .admin-shell .bg-slate-50 {
+  background-color: #f8fafc;
+}
+
+html.dark-mode .admin-shell .text-slate-900 {
+  color: #0f172a;
+}
+
+html.dark-mode .admin-shell .text-slate-800 {
+  color: #1e293b;
+}
+
+html.dark-mode .admin-shell .text-slate-700 {
+  color: #334155;
+}
+
+html.dark-mode .admin-shell .text-slate-600 {
+  color: #475569;
+}
+
+html.dark-mode .admin-shell .text-slate-500 {
+  color: #64748b;
+}
+
+html.dark-mode .admin-shell .border-slate-300,
+html.dark-mode .admin-shell .border-slate-200,
+html.dark-mode .admin-shell .border-slate-100 {
+  border-color: #cbd5e1;
+}
+
+html.dark-mode .admin-shell input,
+html.dark-mode .admin-shell textarea,
+html.dark-mode .admin-shell select {
+  background-color: #fff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+@keyframes menu-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes details-mobile-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes details-desktop-in {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes menu-overlay-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes details-mobile-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes details-desktop-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+}
+
+.menu-overlay-enter {
+  animation: menu-overlay-in 300ms ease-out both;
+}
+
+.details-panel-enter {
+  animation: details-mobile-in 400ms ease-out both;
+}
+
+.menu-overlay-exit {
+  animation: menu-overlay-out 300ms ease-in both;
+}
+
+.details-panel-exit {
+  animation: details-mobile-out 300ms ease-in both;
+}
+
+@media (min-width: 1024px) {
+  .details-panel-enter {
+    animation-name: details-desktop-in;
+  }
+
+  .details-panel-exit {
+    animation-name: details-desktop-out;
+  }
+}
