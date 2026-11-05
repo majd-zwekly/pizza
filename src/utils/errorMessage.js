@@ -28,6 +28,10 @@ export function getUserFacingError(error, fallback = 'Something went wrong. Plea
         return 'Please confirm your email address before signing in.'
     }
 
+    if (normalized.includes('rate limit') || normalized.includes('over_email_send_rate_limit')) {
+        return 'Supabase email limit reached. Wait before trying again, or disable email confirmation for local testing.'
+    }
+
     if (normalized.includes('already registered') || normalized.includes('already been registered')) {
         return 'This email is already registered. Try signing in instead.'
     }
