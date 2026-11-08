@@ -40,13 +40,12 @@ export async function createOrder({ userId, customer, cart }) {
         0,
     )
 
-    const profileUpdate = { full_name: customer.name, phone: customer.phone }
+    const profileUpdate = { id: userId, full_name: customer.name, phone: customer.phone }
     if (customer.address !== undefined) profileUpdate.adress = customer.address
 
     const { error: profileError } = await supabase
         .from('profiles')
-        .update(profileUpdate)
-        .eq('id', userId)
+        .upsert(profileUpdate, { onConflict: 'id' })
 
     if (profileError) throw createStageError('updating profile', profileError)
 

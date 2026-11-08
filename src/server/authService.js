@@ -31,6 +31,15 @@ export async function signUp({ name, email, password }) {
         options: { data: { full_name: name } },
     })
 
+    if (!result.error && result.data.session && result.data.user) {
+        try {
+            await ensureProfile(result.data.user)
+        } catch (error) {
+            console.error('Supabase failed while creating profile after sign up:', error)
+            throw new Error(`Profile setup failed: ${error.message}`)
+        }
+    }
+
     return result
 }
 
